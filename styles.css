@@ -1,0 +1,393 @@
+/* Base & Variables */
+:root {
+    --bg-color: #0d0d0d;
+    --text-primary: #f2f2f2;
+    --red-flamengo: #c8102e;
+    --white-corinthians: #ffffff;
+    --black-corinthians: #000000;
+    --accent: #ff2a2a;
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    line-height: 1.6;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    background: rgba(13, 13, 13, 0.85);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: padding 0.3s ease;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo-red { color: var(--red-flamengo); }
+.logo-white { color: var(--white-corinthians); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url('https://pbs.twimg.com/media/EvHptY3XEAIl0Hs.jpg') center/cover no-repeat;
+    background-attachment: fixed;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(200,16,46,0.4) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-title {
+    font-size: 5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, var(--white-corinthians), var(--red-flamengo));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.btn {
+    padding: 12px 30px;
+    background: transparent;
+    border: 2px solid var(--red-flamengo);
+    color: var(--white-corinthians);
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: var(--red-flamengo);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(200, 16, 46, 0.4);
+}
+
+/* Layout Utilities */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 20px;
+}
+
+/* About Section */
+.about {
+    background: var(--bg-color);
+}
+
+.cross-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.text-content span {
+    color: var(--red-flamengo);
+}
+
+.image-content {
+    display: flex;
+    gap: 20px;
+    position: relative;
+}
+
+.card-image {
+    width: 200px;
+    height: 300px;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    transition: transform 0.5s ease;
+}
+
+.corinthians-bg {
+    background-image: url('https://images.unsplash.com/photo-1518091043644-c1d44570d2c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+    transform: translateY(30px);
+}
+
+.flamengo-bg {
+    background-image: url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+    position: relative;
+    z-index: 2;
+}
+
+.image-content:hover .corinthians-bg { transform: translateY(10px) rotate(-5deg); }
+.image-content:hover .flamengo-bg { transform: translateY(-10px) rotate(5deg); }
+
+/* Revolution Section */
+.revolution {
+    background: #080808;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.flex-row {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.che-image-container {
+    flex: 1;
+    position: relative;
+}
+
+.che-img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 4px;
+    filter: grayscale(100%) contrast(120%);
+    transition: filter 0.5s ease;
+}
+
+.che-image-container:hover .che-img {
+    filter: grayscale(0%) contrast(110%);
+}
+
+.image-accent {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 100%;
+    height: 100%;
+    border: 3px solid var(--red-flamengo);
+    z-index: -1;
+    transition: transform 0.3s ease;
+}
+
+.che-image-container:hover .image-accent {
+    transform: translate(-10px, -10px);
+}
+
+.revolution-text {
+    flex: 1;
+}
+
+.revolution-text span {
+    color: var(--red-flamengo);
+}
+
+.quote-box {
+    background: rgba(200, 16, 46, 0.1);
+    border-left: 4px solid var(--red-flamengo);
+    padding: 1.5rem;
+    margin: 2rem 0;
+    font-style: italic;
+    position: relative;
+}
+
+.author {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--red-flamengo);
+}
+
+/* Memorial Section */
+.memorial {
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+    text-align: center;
+}
+
+.memorial-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 1;
+}
+
+.memorial-container {
+    position: relative;
+    z-index: 2;
+}
+
+.memorial-title {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+.memorial-title span {
+    color: var(--white-corinthians);
+    border-bottom: 2px solid var(--white-corinthians);
+    padding-bottom: 5px;
+}
+
+.socrates-img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--white-corinthians);
+    margin-bottom: 2rem;
+    filter: grayscale(100%);
+    transition: all 0.5s ease;
+}
+
+.socrates-img:hover {
+    filter: grayscale(0%);
+    border-color: var(--red-flamengo);
+    box-shadow: 0 0 30px rgba(200, 16, 46, 0.5);
+}
+
+.memorial-text h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.memorial-quote {
+    border-left-color: var(--white-corinthians);
+    background: rgba(255, 255, 255, 0.05);
+    display: inline-block;
+    text-align: left;
+}
+
+.tribute-note {
+    margin-top: 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* Footer */
+footer {
+    background: #000;
+    padding: 4rem 20px 2rem;
+    text-align: center;
+    border-top: 2px solid var(--red-flamengo);
+}
+
+footer h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-bottom {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cross-layout, .flex-row {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+    .hero-title { font-size: 3rem; }
+    .nav-links { display: none; } /* Simple hidden menu for mobile, can add hamburger later */
+    .image-content { justify-content: center; }
+}
